@@ -1,0 +1,42 @@
+.dice-page{max-width:1100px;margin:0 auto}
+.dice-layout{display:grid;grid-template-columns:1fr 280px;gap:20px}
+@media(max-width:800px){.dice-layout{grid-template-columns:1fr}}
+.dice-left{display:flex;flex-direction:column;gap:12px}
+.dice-display{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.dice-history-strip{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;min-height:40px}
+.dh-chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
+.dh-chip.win{background:rgba(0,231,1,.1);color:var(--accent-green)}
+.dh-chip.loss{background:rgba(239,68,68,.1);color:var(--accent-red)}
+.dice-arena{padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:24px;min-height:320px;justify-content:center}
+.dice-faces-row{display:flex;gap:24px}
+.dice-face{font-size:64px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.dice-face.rolling{animation:wiggle .15s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.dice-idle{text-align:center}
+.di-emoji{font-size:56px;margin-bottom:8px;opacity:.4}
+.dice-idle p{color:var(--text-muted);font-size:14px}
+.dice-result{text-align:center;padding:10px}
+.dr-value{font-family:'Rajdhani',sans-serif;font-size:72px;font-weight:700;line-height:1}
+.dice-result.win .dr-value{color:var(--accent-green)}
+.dice-result.loss .dr-value{color:var(--accent-red)}
+.dr-label{font-size:15px;font-weight:600;margin-top:4px;color:var(--text-secondary)}
+.dr-payout{font-size:22px;font-weight:800;color:var(--accent-gold);margin-top:6px}
+.dice-number-line{width:100%}
+.dnl-track{position:relative;height:20px;border-radius:10px;overflow:visible;display:flex}
+.dnl-zone{height:100%;transition:width .2s}
+.dnl-zone.green{background:rgba(0,231,1,.3)}
+.dnl-zone.red{background:rgba(239,68,68,.2)}
+.dnl-marker{position:absolute;top:-24px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--text-primary);background:var(--bg-hover);padding:2px 6px;border-radius:4px;white-space:nowrap}
+.dnl-marker::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--bg-hover)}
+.dnl-result-marker{position:absolute;top:-8px;transform:translateX(-50%);font-size:10px;font-weight:700;color:#fff;background:var(--accent-gold);padding:2px 5px;border-radius:4px;border:2px solid #fff;z-index:2;white-space:nowrap}
+.dnl-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px;padding:0 2px}
+.dice-controls{display:flex;flex-direction:column;gap:12px}
+.dice-section{display:flex;flex-direction:column;gap:8px}
+.dice-slider{width:100%;accent-color:var(--accent-gold);height:4px;cursor:pointer}
+.dice-mode-row{display:flex;gap:8px}
+.dice-mode-btn{flex:1;padding:8px;border-radius:8px;font-size:12px;font-weight:700;background:var(--bg-hover);border:1px solid var(--border-light);color:var(--text-secondary);transition:all .2s}
+.dice-mode-btn.active{background:rgba(245,197,24,.1);border-color:var(--accent-gold);color:var(--accent-gold)}
+.dice-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dice-odds>div{background:var(--bg-primary);border-radius:8px;padding:8px;text-align:center}
+.dice-odds span{display:block;font-size:9px;color:var(--text-muted);margin-bottom:2px}
+.dice-odds strong{font-size:13px;font-weight:700}

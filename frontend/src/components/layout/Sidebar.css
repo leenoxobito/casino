@@ -1,0 +1,85 @@
+.sidebar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--header-h));
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 90;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 89;
+}
+
+.sidebar-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-brand { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent-gold); }
+.sidebar-close { background: none; color: var(--text-secondary); padding: 4px; border-radius: 6px; }
+.sidebar-close:hover { color: var(--text-primary); }
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); width: 260px; }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay { display: block; }
+  .sidebar-header { display: flex; }
+}
+
+.sidebar-nav { padding: 12px 8px; flex: 1; }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  padding: 8px 10px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background 0.15s, color 0.15s;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+.nav-item.active { background: rgba(245,197,24,0.1); color: var(--accent-gold); }
+.nav-item.active .nav-arrow { color: var(--accent-gold); }
+
+.nav-arrow { margin-left: auto; opacity: 0.4; }
+.nav-item:hover .nav-arrow, .nav-item.active .nav-arrow { opacity: 1; }
+
+.sidebar-vip {
+  padding: 8px 8px 12px;
+  border-top: 1px solid var(--border);
+}
+.vip-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 12px;
+  font-size: 12px; color: var(--text-secondary);
+}
+.vip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+.responsible-text { font-size: 10px; color: var(--text-muted); text-align: center; }

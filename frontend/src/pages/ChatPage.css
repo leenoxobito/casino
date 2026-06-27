@@ -1,0 +1,5 @@
+.chat-page { max-width: 700px; margin: 0 auto; }
+.chat-page h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.chat-page-sub { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; }
+.chat-page-body { height: calc(100vh - 220px); min-height: 400px; }
+.chat-page-body .chat-container { height: 100%; }

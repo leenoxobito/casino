@@ -1,0 +1,13 @@
+.mp-feed{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:16px}
+.mp-feed-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-secondary);font-size:12px;font-weight:700;color:var(--text-secondary);border-bottom:1px solid var(--border)}
+.mp-live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-red);box-shadow:0 0 6px var(--accent-red);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.mp-list{max-height:220px;overflow-y:auto}
+.mp-row{display:grid;grid-template-columns:1fr 70px 90px 60px;padding:8px 14px;border-bottom:1px solid var(--border);font-size:12px;align-items:center}
+.mp-row:last-child{border-bottom:none}
+.mp-user{color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-bet{color:var(--text-muted);text-align:right}
+.mp-result{font-weight:700;text-align:right}
+.mp-result.win{color:var(--accent-green)}
+.mp-result.loss{color:var(--accent-red)}
+.mp-multi{color:var(--accent-gold);font-weight:700;text-align:right}

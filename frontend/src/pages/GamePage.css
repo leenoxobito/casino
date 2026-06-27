@@ -1,0 +1,85 @@
+.game-page { max-width: 1100px; margin: 0 auto; }
+.back-btn { display: flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); padding: 7px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 20px; transition: color 0.2s; }
+.back-btn:hover { color: var(--text-primary); }
+
+.game-layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+@media (max-width: 800px) { .game-layout { grid-template-columns: 1fr; } }
+
+/* Viewport */
+.game-viewport { display: flex; flex-direction: column; gap: 12px; }
+.game-screen {
+  background: linear-gradient(135deg, #0d1520, #1a2236);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  min-height: 380px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+
+.game-idle { text-align: center; }
+.idle-emoji { font-size: 80px; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+.game-idle p { font-size: 20px; font-weight: 700; color: var(--text-secondary); }
+.idle-hint { font-size: 13px; color: var(--text-muted); margin-top: 6px; display: block; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.result-display { text-align: center; padding: 30px; }
+.result-emoji { font-size: 64px; margin-bottom: 8px; }
+.result-multiplier { font-family: 'Rajdhani', sans-serif; font-size: 56px; font-weight: 700; line-height: 1; }
+.result-display.win .result-multiplier { color: var(--accent-gold); }
+.result-display.loss .result-multiplier { color: var(--text-muted); }
+.result-amount { font-size: 24px; font-weight: 700; margin-top: 8px; }
+.result-amount.win { color: var(--accent-green); }
+.result-amount.loss { color: var(--accent-red); }
+.result-data { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+.data-chip { font-size: 11px; background: var(--bg-hover); border: 1px solid var(--border-light); border-radius: 6px; padding: 3px 8px; color: var(--text-secondary); }
+
+.history-strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0; }
+.history-strip::-webkit-scrollbar { display: none; }
+.hist-chip { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.hist-chip.win { background: rgba(0,231,1,0.12); color: var(--accent-green); }
+.hist-chip.loss { background: rgba(239,68,68,0.1); color: var(--accent-red); }
+
+.game-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; gap: 12px; }
+.game-loading span { font-size: 48px; animation: float 2s ease-in-out infinite; }
+.game-loading p { color: var(--text-secondary); font-size: 16px; }
+
+/* Bet panel */
+.bet-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; height: fit-content; }
+.game-info-header { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.game-icon-big { font-size: 32px; }
+.game-info-header h2 { font-size: 16px; font-weight: 700; }
+.game-provider { font-size: 11px; color: var(--text-muted); }
+
+.panel-stat-row { display: flex; justify-content: space-between; background: var(--bg-primary); border-radius: 8px; padding: 10px 14px; }
+.panel-stat { text-align: center; }
+.panel-stat span { font-size: 10px; color: var(--text-muted); display: block; }
+.panel-stat strong { font-size: 13px; font-weight: 700; }
+.gold { color: var(--accent-gold); }
+
+.bet-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.bet-controls { display: flex; gap: 8px; margin: 8px 0; }
+.bet-btn { background: var(--bg-hover); border: 1px solid var(--border-light); color: var(--text-primary); width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s; }
+.bet-btn:hover { background: var(--border-light); }
+.bet-input { text-align: center; font-size: 18px; font-weight: 700; color: var(--accent-gold); border-color: var(--border-light); }
+
+.bet-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.bet-quick button { background: var(--bg-hover); border: 1px solid var(--border-light); color: var(--text-secondary); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; transition: all 0.15s; }
+.bet-quick button:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+.balance-display { display: flex; justify-content: space-between; align-items: center; background: var(--bg-primary); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+.balance-display span { color: var(--text-secondary); }
+
+.play-now-btn { width: 100%; padding: 14px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-gold), #e6a800); color: #0a0e1a; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s, transform 0.1s; }
+.play-now-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.play-now-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.play-now-btn.loading { background: var(--bg-hover); color: var(--text-secondary); }
+
+.spin-ring { width: 18px; height: 18px; border: 2px solid var(--text-muted); border-top-color: var(--text-primary); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.auto-btn { width: 100%; padding: 10px; border-radius: 8px; background: var(--bg-hover); border: 1px solid var(--border-light); color: var(--text-secondary); font-size: 13px; font-weight: 600; transition: all 0.2s; }
+.auto-btn.active { background: rgba(239,68,68,0.1); border-color: var(--accent-red); color: var(--accent-red); }
+.auto-btn:disabled { opacity: 0.4; }
+.auto-btn:hover:not(:disabled) { border-color: var(--text-secondary); color: var(--text-primary); }
+
+.rng-note { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); justify-content: center; }

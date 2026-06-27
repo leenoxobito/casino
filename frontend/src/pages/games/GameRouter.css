@@ -1,0 +1,32 @@
+.game-router { max-width: 1200px; margin: 0 auto; }
+
+.gr-loading {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 60vh; gap: 12px;
+}
+.gr-loading span { font-size: 48px; animation: float 2s ease-in-out infinite; }
+.gr-loading p { color: var(--text-secondary); font-size: 16px; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.gr-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 20px; margin-bottom: 20px;
+  gap: 16px; flex-wrap: wrap;
+}
+
+.gr-back {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg-hover); border: 1px solid var(--border-light);
+  color: var(--text-secondary); padding: 7px 14px;
+  border-radius: 8px; font-size: 13px; font-weight: 500;
+  transition: color 0.2s; flex-shrink: 0;
+}
+.gr-back:hover { color: var(--text-primary); }
+
+.gr-game-info { display: flex; align-items: center; gap: 12px; flex: 1; }
+.gr-name { font-size: 16px; font-weight: 700; }
+.gr-provider { font-size: 12px; color: var(--text-muted); background: var(--bg-hover); padding: 3px 8px; border-radius: 20px; }
+.gr-rtp { font-size: 12px; color: var(--accent-gold); font-weight: 700; }
+
+.gr-limits { display: flex; gap: 12px; font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
